@@ -12,6 +12,7 @@
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px,
     rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
+  /* FIXED */
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
@@ -23,14 +24,13 @@
   background: var(--bg);
 }
 
-/* Responsive root font */
+/* FIXED: moved media query outside */
 @media (max-width: 1024px) {
   :root {
     font-size: 16px;
   }
 }
 
-/* Dark mode */
 @media (prefers-color-scheme: dark) {
   :root {
     --text: #9ca3af;
@@ -46,9 +46,12 @@
       rgba(0, 0, 0, 0.4) 0 10px 15px -3px,
       rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
   }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
 }
 
-/* Layout */
 body {
   margin: 0;
 }
@@ -65,7 +68,6 @@ body {
   box-sizing: border-box;
 }
 
-/* Headings */
 h1,
 h2 {
   font-family: var(--heading);
@@ -79,6 +81,13 @@ h1 {
   margin: 32px 0;
 }
 
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+
 h2 {
   font-size: 24px;
   line-height: 118%;
@@ -86,13 +95,7 @@ h2 {
   margin: 0 0 8px;
 }
 
-/* Responsive headings */
 @media (max-width: 1024px) {
-  h1 {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-
   h2 {
     font-size: 20px;
   }
